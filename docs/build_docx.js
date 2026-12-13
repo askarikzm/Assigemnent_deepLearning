@@ -44,7 +44,7 @@ const doc = new Document({
   sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1000, bottom: 900, left: 1152, right: 1152 } } },
     children: [
       new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: "Raman Spectroscopy: Healthy vs Disease Classification", font: F, size: 32, bold: true, color: "1F3A5F" })] }),
-      p([t("Best pipeline, techniques and statistical methods. Seed 42, 1×A100. Disease name not provided. Code and weights: github.com/askarikzm/Assigemnent_deepLearning", { color: "555555", size: 17 })]),
+      p([t("Best pipeline, techniques and statistical methods. Seed 42. Disease name not provided. Code and weights: github.com/askarikzm/Assigemnent_deepLearning", { color: "555555", size: 17 })]),
       p("The best-performing pipeline, chosen by cross-validation on training data only, converts each preprocessed Raman spectrum to a CWT scalogram image and classifies it with an ImageNet-pretrained Swin-T that was first trained on public Raman data, then adapted to our data."),
       new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 20 }, children: [new ImageRun({ type: "png", data: img, transformation: { width: IW, height: IH }, altText: { title: "Architecture", description: "Pipeline architecture diagram", name: "arch" } })] }),
       new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 80 }, children: [t("Figure 1. Architecture of the best pipeline (Swin-T + SVM-SMOTE).", { size: 16, color: "555555" })] }),
