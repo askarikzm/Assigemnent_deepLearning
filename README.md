@@ -24,6 +24,7 @@ Outputs go to `results/` (metrics CSVs, 300 dpi figures, logs, `REPORT.md`) and 
 ## Documents
 - [`docs/Raman_Implementation_Report.pdf`](docs/Raman_Implementation_Report.pdf): full start-to-end implementation report (7 pages)
 - [`docs/Raman_Best_Pipeline_2page.docx`](docs/Raman_Best_Pipeline_2page.docx): 2-page summary with architecture diagram, techniques and statistical methods
+- [`docs/Raman_End_to_End.ipynb`](docs/Raman_End_to_End.ipynb): one presentable notebook explaining every step with all graphs (outputs included)
 - `docs/architecture.png`: architecture diagram
 
 ## Limitations
