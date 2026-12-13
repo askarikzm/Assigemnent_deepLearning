@@ -21,6 +21,11 @@ bash run_all.sh               # full pipeline  (SMOKE=1 for a tiny test)
 ```
 Outputs go to `results/` (metrics CSVs, 300 dpi figures, logs, `REPORT.md`) and are zipped as `raman_results.zip`.
 
+## Documents
+- [`docs/Raman_Implementation_Report.pdf`](docs/Raman_Implementation_Report.pdf): full start-to-end implementation report (7 pages)
+- [`docs/Raman_Best_Pipeline_2page.docx`](docs/Raman_Best_Pipeline_2page.docx): 2-page summary with architecture diagram, techniques and statistical methods
+- `docs/architecture.png`: architecture diagram
+
 ## Limitations
 - Only 5 valid public datasets were available (3 from one lab/paper); the liver "control" is adjacent non-tumour tissue.
 - Own dataset is small with no patient IDs, so replicate-spectra leakage cannot be excluded; test metrics have wide uncertainty.

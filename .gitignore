@@ -3,3 +3,8 @@ __pycache__/
 *.npz
 *.xlsx
 *.zip
+node_modules/
+package.json
+package-lock.json
+docs/node_modules/
+docs/package*.json
