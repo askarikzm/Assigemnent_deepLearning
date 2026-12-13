@@ -1,0 +1,11 @@
+rank,band_cm1,mean_abs_shap,mean_shap_signed,biochemical_assignment
+1,1560-1580 cm⁻¹,0.026913277701371245,0.014460703254573874,not assigned: no verified citation (to be added by the user from literature)
+2,1220-1240 cm⁻¹,0.023324754709998768,0.00863232422206137,not assigned: no verified citation (to be added by the user from literature)
+3,880-900 cm⁻¹,0.022804391156468127,0.019533234441445932,not assigned: no verified citation (to be added by the user from literature)
+4,1240-1260 cm⁻¹,0.021309309742516942,-0.009885378181934357,not assigned: no verified citation (to be added by the user from literature)
+5,1040-1060 cm⁻¹,0.021259631030261517,0.011317218032975992,not assigned: no verified citation (to be added by the user from literature)
+6,780-800 cm⁻¹,0.020484468382265832,0.018239881636367902,not assigned: no verified citation (to be added by the user from literature)
+7,540-560 cm⁻¹,0.019831820391118526,-0.000404385125471486,not assigned: no verified citation (to be added by the user from literature)
+8,680-700 cm⁻¹,0.019453424546453688,0.00891141179535124,not assigned: no verified citation (to be added by the user from literature)
+9,560-580 cm⁻¹,0.01923512512197097,0.016731657812164888,not assigned: no verified citation (to be added by the user from literature)
+10,1020-1040 cm⁻¹,0.019150511568619147,0.017293881728417344,not assigned: no verified citation (to be added by the user from literature)

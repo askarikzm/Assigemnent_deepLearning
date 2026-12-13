@@ -1,0 +1,4 @@
+Healthy spectra: 27  Disease spectra: 62  points/spectrum: 935  range 151.9-1999.2 cm-1  NaN: 0
+No patient/sample IDs in the files -> every spectrum is treated as independent (possible replicate leakage, see limitations)
+Imbalance ratio 2.30 -> balancing needed: True
+Split: train 71 (h 22/d 49) test 18 (h 5/d 13); test is real spectra only

@@ -1,0 +1,1 @@
+{"n_explained": 18, "test_cases": {"correct_healthy": 10, "correct_disease": 51, "wrong_prediction": 75}, "additivity_max_error": 0.0030099451541900635, "background": "mean of 10 random train spectra", "band_width_cm1": 20}

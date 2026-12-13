@@ -1,0 +1,2 @@
+accuracy,balanced_acc,precision,recall,f1,specificity,roc_auc,tn,fp,fn,tp,model,balance,search,params,note
+0.8333333333333334,0.823076923076923,0.9166666666666666,0.8461538461538461,0.88,0.8,0.8307692307692307,4,1,2,11,swin_t,svmsmote,random,"{""lr"": 0.0005774766426997357, ""wd"": 2.458603276328005e-05, ""dropout"": 0.4105398159072941, ""bs"": 64}",frozen public-pretrained backbone + tuned head; evaluated ONCE on held-out test

@@ -1,0 +1,7 @@
+1. train/test index overlap: 0 (must be 0)
+2. public data: split was grouped by patient/sample; no group appears in both train and test (asserted in s2_pretrain.py)
+3. max Pearson r test->train per spectrum: median 0.9824, max 0.9975; near-duplicates (r>0.999): 0
+   max r train->train: median 0.9830
+4. balancing (SMOTE/SVM-SMOTE/GAN) fitted only on training data / training folds; test + validation folds contain only real spectra (see s4_train.py, s5_cv.py)
+5. label-permutation control (LogReg on spectra, 5 shuffles): mean CV acc 0.617 (majority-class rate 0.690); should be near/below majority rate
+6. NO patient IDs for own data: replicate spectra from one person may sit in both train and test -> accuracy may be optimistic; cannot be verified from the files

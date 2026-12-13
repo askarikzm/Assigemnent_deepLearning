@@ -1,0 +1,5 @@
+excluded,reason
+covid19_serum,not downloadable via raman-data (file missing)
+serum_alzheimer_disease / serum_prostate_cancer / diabetes_skin_*,"axis is channel index, not cm-1; cannot be mapped to a wavenumber grid"
+head_neck_cancer,covers only 789-910 cm-1; negligible overlap with the common grid
+Anaconda dataset search,no access to this catalogue from the session
