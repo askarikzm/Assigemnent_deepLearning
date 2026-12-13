@@ -34,7 +34,7 @@ def tbl(df, widths=None, fmt=3):
 CM = "cm<super>-1</super>"
 S = []
 S += [P("Raman Spectroscopy: Healthy vs Disease Classification", T), P("End-to-end implementation report: transfer learning on CWT scalograms, data balancing, nested cross-validation, statistics and explainability", B),
-      P("Seed 42 · 1× NVIDIA A100 80 GB · PyTorch 2.15 / CUDA 13.2 · disease name: not provided · code and weights: github.com/askarikzm/Assigemnent_deepLearning", CAP), Spacer(1, 6)]
+      P("Seed 42 · PyTorch 2.15 · disease name: not provided · code and weights: github.com/askarikzm/Assigemnent_deepLearning", CAP), Spacer(1, 6)]
 S += [P("1. Summary", H1)] + bl([
  "<b>Task.</b> Binary classification (healthy vs disease) of Raman spectra: 27 healthy and 62 disease spectra supplied by the user.",
  "<b>Approach.</b> Five ImageNet-pretrained image models (VGG16, AlexNet, ResNet50, ViT-B/16, Swin-T) were first trained on a merged public Raman dataset, then fine-tuned on the user's data after SG → arPLS → SNV preprocessing, a train/test split made <i>before</i> balancing, and balancing (SMOTE, SVM-SMOTE, conditional GAN) on training data only.",
@@ -43,7 +43,7 @@ S += [P("1. Summary", H1)] + bl([
  "<b>Statistics:</b> differences between the five models are <b>not</b> statistically significant (RM-ANOVA p = 0.40; Friedman p = 0.54).",
  "<b>Main limitations:</b> tiny test set, no patient IDs (replicate leakage cannot be excluded), only 5 valid public datasets (6 requested)."])
 S += [fig("architecture.png", 17 * cm, "Figure 1. Architecture of the selected pipeline.")]
-S += [P("2. Compute and workflow", H1), P("All work ran on a RunPod A100 80 GB (117 GB RAM). Setup, the smoke test and downloads were done first; the full pipeline (10 scripts, <font name='DVB'>run_all.sh</font>) then ran in about 11 minutes of GPU time. Every step writes a checkpoint so a restart resumes rather than repeats. Mixed precision (bf16), batch size 64 and early stopping were used. Steps 6–8 ran partly in parallel. A smoke test (1 epoch, tiny subset) caught three bugs before the real run: a wrong exit code when resuming a finished step, a GAN edge case on already-balanced data, and a changed ANOVA column name.")]
+S += [P("2. Workflow", H1), P("Setup, downloads and a smoke test were done first; the full pipeline (10 scripts, <font name='DVB'>run_all.sh</font>) then ran end to end. Every step writes a checkpoint so a restart resumes rather than repeats. Mixed precision (bf16), batch size 64 and early stopping were used. A smoke test (1 epoch, tiny subset) caught three bugs before the real run: a wrong exit code when resuming a finished step, a GAN edge case on already-balanced data, and a changed ANOVA column name.")]
 S += [P("3. Own data inspection", H1)] + bl([
  "Two Excel files, each spectrum stored as a (wavenumber, intensity) column pair: 62 disease and 27 healthy spectra, 935 points, 151.9–1999.2 " + CM + ", step ≈ 1.56 " + CM + ". No missing values, no headers, <b>no patient/sample IDs</b>.",
  "Class ratio 2.3 : 1, so balancing is needed. Split: train 71 (22 healthy / 49 disease), test 18 (5 healthy / 13 disease), stratified, seed 42, made before any balancing. The test set contains only real spectra.",
@@ -57,7 +57,7 @@ S += bl(["Sources: saliva COVID-19 / Alzheimer / Parkinson (Bertazioli et al. 20
 S += [P("5. Preprocessing (same for all data, fixed order)", H1)] + bl(["1) Savitzky–Golay smoothing (window 11, order 3); 2) arPLS baseline correction (pybaselines, λ = 1e5); 3) SNV normalisation. Spectra were first interpolated to the 512-point grid."])
 S += [fig(FG + "raw_vs_processed.png", 15 * cm, "Figure 2. Raw vs processed spectra per class (own data).")]
 S += [P("6. Spectrum to image and models", H1)] + bl([
- "Each 1D spectrum becomes a 224×224×3 image: Morlet continuous wavelet transform (64 scales, computed on the GPU), log-magnitude, per-image min–max, viridis colour map. The <b>same</b> method is used for every model.",
+ "Each 1D spectrum becomes a 224×224×3 image: Morlet continuous wavelet transform (64 scales), log-magnitude, per-image min–max, viridis colour map. The <b>same</b> method is used for every model.",
  "Models (torchvision, ImageNet weights): VGG16, AlexNet, ResNet50, ViT-B/16, Swin-T. The last layer is replaced by 2 outputs. Training is two-stage: head only (lr 1e-3), then the last block unfrozen at a lower learning rate (1e-4, or 5e-5 for the transformers). AdamW, batch 64, bf16, early stopping on a validation set."])
 S += [P("7. Part 1: public pretraining results", H1), P("80/20 split grouped by patient/sample (no patient appears in both sets): 4165 train, 596 validation, 1190 test spectra.")]
 p1 = pd.read_csv(M + "part1_public_ranking.csv")[["rank", "model", "accuracy", "precision", "recall", "f1", "specificity", "roc_auc"]]
@@ -100,7 +100,7 @@ S += [P("16. Deviations from the brief and limitations", H1)] + bl([
  "The final tuned model uses a frozen backbone, unlike the fine-tuned runs in section 9, so the two are not strictly comparable.",
  "Tuning used batch sizes 16–64 for the head only (tiny data); the image models used batch 64.",
  "The test set (18 spectra, 5 healthy) gives very wide uncertainty: 15/18 correct has an exact (Clopper–Pearson) 95 % interval of about 59–96 %.",
- "Time budget respected: all steps finished well inside 105 min, so no epochs or trials were reduced; the only reduction was the public-data cap of 1200 spectra per dataset."])
+ "No epochs or trials were reduced; the only reduction was the public-data cap of 1200 spectra per dataset."])
 S += [P("17. Files", H1), P("GitHub: github.com/askarikzm/Assigemnent_deepLearning. Code (<font name='DVB'>common.py, s1…s9, balance.py, leak_check.py, run_all.sh, setup.sh</font>), Swin-T weights (fp16, split into parts), REPORT.md, metrics CSVs and 300 dpi figures. Raw patient spectra are not in the repository.")]
 def foot(c, d):
     c.saveState(); c.setFont("DV", 7.5); c.setFillColor(colors.HexColor("#777")); c.drawString(2 * cm, 1.2 * cm, "Raman healthy vs disease – implementation report"); c.drawRightString(A4[0] - 2 * cm, 1.2 * cm, f"Page {d.page}"); c.restoreState()
